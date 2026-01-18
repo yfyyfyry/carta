@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta de Amor ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .envelope-container {
+            perspective: 1000px;
+            position: relative;
+        }
+        
+        .envelope {
+            width: 350px;
+            height: 250px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+        
+        .envelope-back {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            position: absolute;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .envelope-flap {
+            width: 100%;
+            height: 125px;
+            background: linear-gradient(135deg, #ff8a80, #ff6b6b);
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: top;
+            transition: transform 1s ease;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .envelope.open .envelope-flap {
+            transform: rotateX(-180deg);
+        }
+        
+        .letter {
+            width: 320px;
+            min-height: 400px;
+            background: linear-gradient(to bottom, #fff9c4, #fff59d);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+            transition: all 1s ease 0.5s;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            overflow-y: auto;
+            max-height: 500px;
+        }
+        
+        .envelope.open .letter {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+        
+        .letter-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e91e63;
+            padding-bottom: 15px;
+        }
+        
+        .letter-title {
+            color: #e91e63;
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            animation: fadeInUp 1s ease 1s both;
+        }
+        
+        .letter-date {
+            color: #666;
+            font-style: italic;
+            font-size: 0.9em;
+            animation: fadeInUp 1s ease 1.2s both;
+        }
+        
+        .letter-content {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.1em;
+            text-align: justify;
+            animation: fadeInUp 1s ease 1.4s both;
+        }
+        
+        .letter-content p {
+            margin-bottom: 15px;
+            text-indent: 20px;
+        }
+        
+        .letter-signature {
+            text-align: right;
+            margin-top: 30px;
+            font-style: italic;
+            color: #e91e63;
+            font-size: 1.2em;
+            animation: fadeInUp 1s ease 1.6s both;
+        }
+        
+        .heart-decoration {
+            position: absolute;
+            color: #e91e63;
+            opacity: 0.3;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .heart1 { top: 20px; left: 20px; font-size: 1.5em; animation-delay: 0s; }
+        .heart2 { top: 50px; right: 30px; font-size: 1.2em; animation-delay: 0.5s; }
+        .heart3 { bottom: 30px; left: 40px; font-size: 1.8em; animation-delay: 1s; }
+        .heart4 { bottom: 20px; right: 20px; font-size: 1.3em; animation-delay: 1.5s; }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .sparkle {
+            position: absolute;
+            color: #ffd700;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        
+        .sparkle1 { top: 10%; left: 10%; animation-delay: 0s; }
+        .sparkle2 { top: 20%; right: 15%; animation-delay: 0.7s; }
+        .sparkle3 { bottom: 30%; left: 20%; animation-delay: 1.4s; }
+        .sparkle4 { bottom: 10%; right: 10%; animation-delay: 2.1s; }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        .instructions {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1.1em;
+            text-align: center;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        .envelope.open .instructions {
+            display: none;
+        }
+        
+        /* Scrollbar personalizado */
+        .letter::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .letter::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .letter::-webkit-scrollbar-thumb {
+            background: #e91e63;
+            border-radius: 10px;
+        }
+        
+        .letter::-webkit-scrollbar-thumb:hover {
+            background: #d81b60;
+        }
+    </style>
+</head>
+<body>
+    <div class="sparkle sparkle1">✨</div>
+    <div class="sparkle sparkle2">✨</div>
+    <div class="sparkle sparkle3">✨</div>
+    <div class="sparkle sparkle4">✨</div>
+    
+    <div class="envelope-container">
+        <div class="envelope" id="envelope">
+            <div class="envelope-back"></div>
+            <div class="envelope-flap"></div>
+            <div class="letter">
+                <div class="heart-decoration heart1">❤️</div>
+                <div class="heart-decoration heart2">�</div>
+                <div class="heart-decoration heart3">❤️</div>
+                <div class="heart-decoration heart4">💕</div>
+                
+                <div class="letter-header">
+                    <h2 class="letter-title">Mi Amor Eterno</h2>
+                    <p class="letter-date">Hoy y siempre...</p>
+                </div>
+                
+                <div class="letter-content">
+                    <p>Puse esta música ya que al escucharla me hace recordar a ti jsjsjs, te amo muchoo, besos, hay, ojala dartelos realmente jsjsjs, besos, te amo.</p>
+                    
+                    <p>Holi amorcito, te hago una cartita virtual, JAJAJAJAJA bueno, solo quiero decirte que te amo muchísimo pero muchooo, te juro que cada vez que te veo me gustas, o sea, no sé, eres demasiado linda, ah, re lindísima, me encantas así, uff JAJAJA estás rica JAJAJAJ ayy, ya extrañaba abrazarte y besarte, ayyyyyyy te amo, TE AMOOOOO.</p>
+                    
+                    <p>Te prometo que haré las cosas bien para que en el futuro sigamos juntos y nos casemos y así tengamos 1 perro, un gato y 3 niños, JEJEJEJE te amo muchooo, te amo Deylin más de lo que te imaginas, te amo muchíiiiiiiiiiiiiísimo, me encantas un buen, me gustaría estar contigo todo el tiempo pero ya ves que no se puede.</p>
+                    
+                    <p>Bueno, solo en los recesos y ya, mmm, quiero pasar contigo los recesos pero me da pena hablarte y que se molesten tus amigas contigo y ya, pero bueno, estuve planeando algo, ummm, no sé, salir algún día tú y yo pero está cabrón, mmm, hay lo veo después, JAJAJA se supone que esto es una carta dedicada a ti, JAMAKAN mejor ya ahora sí, JAJAJAJ te amo un chingo, TE AMÉ AYER, TE AMO HOY Y TE AMARÉ POR SIEMPREEEEE, TE AMOOOOO.</p>
+                    
+                    <p>Bueno amor, no sabes las ganas que tengo de abrazarte y comerte a besos así bien ricooo, ahhhh, bueno tal vez el lunes, el martes o no sé, a ti.</p>
+                    
+                    <p>Ay Deylin te amo mucho pero muchooo más de lo que te imaginas, te amo tantooo quiero besarte y abrazarteee hay te amoo.</p>
+                    
+                    <p>Hagamos las cosas bien amor para que estemos juntos en el futuro, te amo tantooo.</p>
+                </div>
+                
+                <div class="letter-signature">
+                    Con amor mihael :3 ailoveyou ❤️
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="instructions">
+        <p>💌 Haz clic en el sobre para abrir la carta 💌</p>
+    </div>
+    
+    <!-- Audio element para la música -->
+    <audio id="loveSong" preload="auto">
+        <source src="love-song.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+    
+    <script>
+        const envelope = document.getElementById('envelope');
+        const loveSong = document.getElementById('loveSong');
+        let isOpen = false;
+        
+        envelope.addEventListener('click', function() {
+            if (!isOpen) {
+                this.classList.add('open');
+                
+                // Crear botón de música siempre
+                const playButton = document.createElement('button');
+                playButton.textContent = '⏸️ Pausar Música ⏸️';
+                playButton.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    padding: 10px 20px;
+                    background: #e91e63;
+                    color: white;
+                    border: none;
+                    border-radius: 25px;
+                    cursor: pointer;
+                    font-size: 1em;
+                    z-index: 1000;
+                    animation: pulse 2s ease-in-out infinite;
+                `;
+                playButton.onclick = function() {
+                    if (loveSong.paused) {
+                        loveSong.play();
+                        this.textContent = '⏸️ Pausar Música ⏸️';
+                    } else {
+                        loveSong.pause();
+                        this.textContent = '🎵 Reproducir Música 🎵';
+                    }
+                };
+                document.body.appendChild(playButton);
+                
+                // Intentar reproducir la música automáticamente
+                loveSong.play().then(() => {
+                    playButton.textContent = '⏸️ Pausar Música ⏸️';
+                }).catch(function(error) {
+                    console.log('La reproducción automática fue bloqueada:', error);
+                    playButton.textContent = '🎵 Reproducir Música 🎵';
+                });
+                
+                isOpen = true;
+            }
+        });
+        
+        // Efecto de partículas de corazones flotantes
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.cssText = `
+                position: fixed;
+                color: #e91e63;
+                font-size: ${Math.random() * 20 + 10}px;
+                left: ${Math.random() * 100}%;
+                top: 100%;
+                opacity: ${Math.random() * 0.5 + 0.3};
+                pointer-events: none;
+                animation: floatUp ${Math.random() * 3 + 2}s ease-in forwards;
+                z-index: 999;
+            `;
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        
+        // Añadir animación de flotación hacia arriba
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatUp {
+                to {
+                    transform: translateY(-100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Crear corazones flotantes periódicamente
+        setInterval(createFloatingHeart, 2000);
+    </script>
+</body>
+</html>
